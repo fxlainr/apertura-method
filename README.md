@@ -109,16 +109,44 @@ The same framework supports radically different client cultures:
 
 ```
 apertura-method/
-├── README.md                    # This file
-├── LICENSE                      # MIT License
-├── CONTRIBUTING.md              # Contribution guidelines
+├── .claude-plugin/
+│   └── plugin.json              # Claude Code plugin entry point
+├── commands/                    # User-facing workflows (slash commands)
+│   ├── 1-init.md                # /apertura:1-init — Initialize program
+│   ├── 2-wf-r0.md              # /apertura:2-wf-r0 — Ring 0 Discovery
+│   ├── 3-gate-r0-r1.md         # /apertura:3-gate-r0-r1 — Quality gate R0→R1
+│   ├── 4-wf-r1.md              # /apertura:4-wf-r1 — Ring 1 Design
+│   ├── 5-gate-r1-r2.md         # /apertura:5-gate-r1-r2 — Quality gate R1→R2
+│   ├── 6-wf-r2.md              # /apertura:6-wf-r2 — Ring 2 Build
+│   ├── 7-gate-r2-r3.md         # /apertura:7-gate-r2-r3 — Quality gate R2→R3
+│   └── x-status.md             # /apertura:x-status — Resolution heatmap
+├── skills/                      # Internal agent skills (18 agents + conventions)
+│   ├── conventions-apertura/    # Shared conventions (paths, state, naming)
+│   ├── program-director/        # Program orchestration & Width×Depth steering
+│   ├── resolution-tracker/      # Resolution heatmap maintenance
+│   ├── cross-domain-architect/  # DDD Context Map & integration coherence
+│   ├── core-model-guardian/     # Standard vs Specific arbitration
+│   ├── domain-analyst/          # AS-IS analysis per domain
+│   ├── domain-po/               # TO-BE definition & PRD
+│   ├── domain-process-architect/# BPMN process design
+│   ├── domain-solution-architect/# Technical architecture (C4)
+│   ├── domain-builder/          # Implementation & code
+│   ├── domain-change-agent/     # Adoption & change management
+│   ├── platform-architect/      # Infrastructure & CI/CD
+│   ├── data-architect/          # Data strategy & migration
+│   ├── integration-architect/   # API Gateway & Strangler Pattern
+│   ├── security-compliance/     # Security by design & GDPR
+│   ├── quality-orchestrator/    # Test strategy & quality gates
+│   ├── bpmn-keeper/             # Consolidated process reference
+│   ├── knowledge-curator/       # RAG knowledge base
+│   └── decision-historian/      # ADR & decision log
 ├── docs/
 │   └── framework.md             # Complete framework specification
-├── agents/
-│   ├── program-kernel/          # Program Director, Resolution Tracker, etc.
-│   ├── domain-squad/            # Domain Analyst, PO, Process Architect, etc.
-│   ├── platform-guild/          # Platform, Data, Integration, Security, Quality
-│   └── reference/               # BPMN Keeper, Knowledge Curator, Decision Historian
+├── agents/                      # Agent YAML definitions (reference)
+│   ├── program-kernel/
+│   ├── domain-squad/
+│   ├── platform-guild/
+│   └── reference/
 ├── templates/
 │   ├── R0/                      # Satellite-level artifact templates
 │   ├── R1/                      # Aerial-level artifact templates
@@ -133,6 +161,16 @@ apertura-method/
 ```
 
 ## Getting Started
+
+### As a Claude Code Plugin
+
+1. **Clone** this repo into your project or add it as a submodule
+2. **Run** `/apertura:1-init` to initialize a new transformation program
+3. **Execute** ring workflows: `/apertura:2-wf-r0`, `/apertura:4-wf-r1`, etc.
+4. **Check gates** before advancing: `/apertura:3-gate-r0-r1`, etc.
+5. **Monitor** progress with `/apertura:x-status`
+
+### As a Framework Reference
 
 1. **Read** the [Framework Reference](docs/framework.md) for the complete specification
 2. **Configure** your program using the [config template](config/program-config.yaml)

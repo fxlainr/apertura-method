@@ -1,0 +1,7 @@
+{
+  "name": "apertura",
+  "version": "1.0.0",
+  "description": "Apertura Method — Concentric Resolution Framework for AI-Driven Transformation Programs. Orchestrates domain squads across business domains using resolution rings (R0→R3).",
+  "author": { "name": "eXalt Consulting" },
+  "mcpServers": ".mcp.json"
+}
