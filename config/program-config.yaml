@@ -1,0 +1,227 @@
+program:
+  metadata:
+    name: "Program Name"
+    client: "Client Name"
+    version: "1.0"
+    created_date: "2026-03-13"
+    program_start: "2026-03-20"
+    program_end: "2027-03-19"
+    duration_weeks: 52
+
+  description: |
+    Brief description of the transformation program scope, strategic objectives,
+    and key success criteria. This is the elevator pitch.
+
+domains:
+  - id: "domain-001"
+    name: "Domain Name"
+    description: "What this domain is about"
+    priority: 1  # 1=highest, 10=lowest
+    complexity: 3  # 1=simple, 5=complex
+    current_state_systems:
+      - "Legacy System 1"
+      - "Legacy System 2"
+    estimated_team_size: 5
+    resolution_targets:
+      R0: "2026-04-15"  # Week 4
+      R1: "2026-06-15"  # Week 13
+      R2: "2026-10-01"  # Week 30
+      R3: "2027-03-15"  # Week 52
+    dependencies:
+      - "domain-002"  # depends on this domain reaching R1 first
+    stakeholder_leads:
+      - "Business Lead Name"
+      - "Technical Lead Name"
+
+  - id: "domain-002"
+    name: "Another Domain"
+    description: "What this domain does"
+    priority: 2
+    complexity: 2
+    current_state_systems:
+      - "Legacy System 3"
+    estimated_team_size: 4
+    resolution_targets:
+      R0: "2026-04-01"
+      R1: "2026-05-30"
+      R2: "2026-09-15"
+      R3: "2027-02-28"
+    dependencies: []
+    stakeholder_leads:
+      - "Business Lead 2"
+
+resolution_strategy:
+  approach: "Strangler Pattern"  # or Big Bang, Phased, etc.
+  description: |
+    How we will transform the current state to the target state.
+    This describes the strategy at a high level.
+
+  ring_definitions:
+    R0:
+      name: "Discovery & Strategy"
+      duration_weeks: 4
+      description: |
+        Value Stream Map, Proto-PRD, initial AS-IS.
+        Goal: shared understanding, prioritization agreed.
+      artifacts_required:
+        - "as-is-domain.md"
+        - "proto-prd.md"
+        - "value-stream-map.md"
+      quality_gates:
+        - "Stakeholder alignment on AS-IS"
+        - "Proto-PRD vision statement approved"
+        - "Value Stream Map validated"
+        - "Team assembled and oriented"
+
+    R1:
+      name: "Detailed Design & Architecture"
+      duration_weeks: 9
+      description: |
+        Full AS-IS, Structured PRD, C4 L2, BPMN L1/L2.
+        Goal: spec complete, architecture agreed, no surprises.
+      artifacts_required:
+        - "as-is-detailed.md"
+        - "prd-structured.md"
+        - "architecture-sketch.md"
+        - "bpmn-l1-l2.md"
+      quality_gates:
+        - "AS-IS documented and validated by SMEs"
+        - "PRD structured and user personas defined"
+        - "Architecture sketched, tech choices justified"
+        - "BPMN L1/L2 complete and walkthrough validated"
+        - "Integration points with other domains mapped"
+
+    R2:
+      name: "Build Preparation & Implementation"
+      duration_weeks: 17
+      description: |
+        Functional Spec, C4 L3, BPMN L3, code skeleton & feature complete.
+        Goal: buildable, testable, no surprises in execution.
+      artifacts_required:
+        - "functional-spec.md"
+        - "architecture-detailed.md"
+        - "bpmn-l3-executable.md"
+        - "skeleton-code"
+        - "feature-complete-code"
+      quality_gates:
+        - "Functional Spec complete with Gherkin scenarios"
+        - "C4 L3 architecture approved, API contracts finalized"
+        - "BPMN L3 executable, ready for orchestrator"
+        - "Code skeleton reviewed and baseline established"
+        - "Feature complete code review passed"
+        - "Integration tests validating inter-domain contracts passing"
+        - "Performance & load tests baseline established"
+
+    R3:
+      name: "Production Delivery & Hypercare"
+      duration_weeks: 22
+      description: |
+        Production code, go-live, hypercare support, lessons learned.
+        Goal: live, stable, team trained, knowledge transferred.
+      artifacts_required:
+        - "production-code"
+        - "living-prd.md"
+        - "operations-manual"
+        - "hypercare-log"
+      quality_gates:
+        - "Production code deployed and validated"
+        - "All automated tests passing in production environment"
+        - "Monitoring and alerting in place"
+        - "Stakeholder training completed"
+        - "Hypercare support team active and responsive"
+        - "Post-go-live metrics reviewed (adoption, stability)"
+        - "Lessons learned captured"
+
+quality_gates_global:
+  - "Code coverage > 70% for core business logic"
+  - "All user stories have acceptance tests"
+  - "API contracts validated between integrated systems"
+  - "Performance baselines met (response times, throughput)"
+  - "Security scanning passed, no critical vulnerabilities"
+  - "GDPR & regulatory compliance validated"
+  - "Stakeholder sign-off per domain"
+
+agent_assignments:
+  program_kernel:
+    program_director: "Chief Program Officer or Program Manager"
+    resolution_tracker: "Program Analyst / PMO"
+    cross_domain_architect: "Enterprise Architect"
+    core_model_guardian: "Chief Data Officer or Head of Governance"
+
+  domain_squad:
+    domain_analyst: "Business Analyst (1 per domain or shared)"
+    domain_product_owner: "Product Owner (1 per domain)"
+    domain_process_architect: "Process Architect (shared across domains)"
+    domain_solution_architect: "Solution Architect (shared across 2-3 domains)"
+    domain_builder: "Development Lead (1-2 per domain)"
+    domain_change_agent: "Change Manager (1 per 3 domains, shared)"
+
+  platform_guild:
+    platform_architect: "Infrastructure Lead"
+    data_architect: "Data Lead"
+    integration_architect: "Integration Lead"
+    security_compliance: "Security Officer / Compliance Lead"
+    quality_orchestrator: "QA Lead"
+
+  reference:
+    bpmn_keeper: "Process Office or Documentation Owner"
+    knowledge_curator: "Knowledge Manager / Documentation Lead"
+    decision_historian: "Architecture Review Board Lead"
+
+steering:
+  cadence: "bi-weekly"  # Weekly, bi-weekly, monthly
+  steering_committee_members:
+    - "Chief Program Officer"
+    - "Domain Sponsors (1 per 2-3 domains)"
+    - "Enterprise Architect"
+    - "Security Lead"
+  escalation_criteria:
+    - "Domain more than 1 week behind plan"
+    - "Blockers impacting multiple domains"
+    - "Scope change > 10% effort"
+    - "Quality gate failures"
+  decision_frequency: "as-needed"  # When to call decisions
+
+communication:
+  channels:
+    daily_standup:
+      cadence: "daily 9:00 AM"
+      attendees: "Domain squads + Program Director"
+      format: "15 min sync or async slack update"
+
+    domain_sync:
+      cadence: "2-3x per week"
+      attendees: "Domain squad"
+      format: "60 min working session"
+
+    cross_domain_sync:
+      cadence: "weekly"
+      attendees: "Cross-Domain Architect, Platform Guild leads, domain leads"
+      format: "90 min architecture & integration sync"
+
+    steering_committee:
+      cadence: "bi-weekly"
+      attendees: "Program Director, Domain Sponsors, Platform Guild"
+      format: "120 min decision & escalation"
+
+  artifact_repository: "Confluence, GitHub Wiki, or similar"
+  decision_log: "ADR format stored in version control"
+  metrics_dashboard: "Real-time heatmap visible to all"
+
+risks_and_mitigations:
+  - risk: "Legacy system downtime during cutover"
+    mitigation: "Strangler Pattern minimizes cutover scope per domain"
+  - risk: "Scope creep across domains"
+    mitigation: "Core Model Guardian arbitrates Standard vs Specific"
+  - risk: "Team skill gaps (domain or technical)"
+    mitigation: "Knowledge Curator provides RAG-based onboarding, pair programming"
+  - risk: "Integration failures between domains"
+    mitigation: "Cross-Domain Architect defines contracts early; Quality Orchestrator validates"
+
+success_criteria:
+  - "All domains reach target ring by target date"
+  - "Zero critical production incidents in first 30 days post-go-live"
+  - "User adoption > 80% within 60 days"
+  - "Performance meets or exceeds baselines"
+  - "Zero unplanned outages attributable to migration"
+  - "Lessons learned documented and applied to next phase"

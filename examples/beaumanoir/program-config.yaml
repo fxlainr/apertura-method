@@ -1,0 +1,458 @@
+program:
+  metadata:
+    name: "Beaumanoir Transformation Program"
+    client: "Beaumanoir Group"
+    version: "1.0"
+    created_date: "2026-03-13"
+    program_start: "2026-04-01"
+    program_end: "2027-03-31"
+    duration_weeks: 52
+    description: |
+      Multi-brand retail group digital transformation and ERP convergence.
+      Beaumanoir operates 16 luxury and contemporary fashion brands across
+      Europe with distinct customer bases and market positions. The program
+      consolidates fragmented systems (SAP instances, custom e-commerce,
+      OMS) into a unified, brand-agnostic platform using Domain-Driven Design
+      and Strangler Pattern migration. Target: complete operational convergence
+      with brand autonomy preserved through Core Model Standard/Specific arbitration.
+
+domains:
+  - id: "domain-001"
+    name: "Stratégie & Planning"
+    description: "Strategic planning, merchandising strategy, brand portfolio management, financial planning"
+    priority: 1
+    complexity: 2
+    current_state_systems:
+      - "SAP FI"
+      - "Excel-based planning"
+    estimated_team_size: 3
+    resolution_targets:
+      R0: "2026-04-15"
+      R1: "2026-06-15"
+      R2: "2026-10-01"
+      R3: "2027-03-15"
+    dependencies: []
+    stakeholder_leads:
+      - "VP Strategy"
+      - "Chief Financial Officer"
+
+  - id: "domain-002"
+    name: "Offre & Style"
+    description: "Product design, style evolution, brand identity management, seasonal collections"
+    priority: 2
+    complexity: 3
+    current_state_systems:
+      - "SAP MM"
+      - "Design Studio (custom)"
+    estimated_team_size: 5
+    resolution_targets:
+      R0: "2026-04-15"
+      R1: "2026-06-30"
+      R2: "2026-10-15"
+      R3: "2027-03-20"
+    dependencies:
+      - "domain-001"
+    stakeholder_leads:
+      - "VP Design"
+      - "Brand Directors"
+
+  - id: "domain-003"
+    name: "Achat & Sourcing"
+    description: "Supplier management, procurement, purchasing, vendor relationships"
+    priority: 1
+    complexity: 4
+    current_state_systems:
+      - "SAP MM"
+      - "Supplier Portal (custom)"
+    estimated_team_size: 6
+    resolution_targets:
+      R0: "2026-04-01"
+      R1: "2026-05-30"
+      R2: "2026-09-15"
+      R3: "2027-02-28"
+    dependencies: []
+    stakeholder_leads:
+      - "VP Procurement"
+      - "Sourcing Director"
+
+  - id: "domain-004"
+    name: "Flux Amont (Supply Chain Inbound)"
+    description: "Inbound logistics, warehouse receipt, quality control, supplier delivery management"
+    priority: 1
+    complexity: 3
+    current_state_systems:
+      - "SAP SD"
+      - "Warehouse Management System (legacy)"
+    estimated_team_size: 5
+    resolution_targets:
+      R0: "2026-04-15"
+      R1: "2026-06-15"
+      R2: "2026-09-30"
+      R3: "2027-03-10"
+    dependencies:
+      - "domain-003"
+    stakeholder_leads:
+      - "Supply Chain Director"
+      - "Warehouse Manager"
+
+  - id: "domain-005"
+    name: "Flux Aval (Supply Chain Outbound)"
+    description: "Warehouse management, distribution, picking, packing, shipment to retailers"
+    priority: 1
+    complexity: 4
+    current_state_systems:
+      - "SAP SD"
+      - "WMS (Oracle)"
+    estimated_team_size: 7
+    resolution_targets:
+      R0: "2026-04-15"
+      R1: "2026-06-30"
+      R2: "2026-10-15"
+      R3: "2027-03-25"
+    dependencies:
+      - "domain-004"
+    stakeholder_leads:
+      - "Supply Chain Director"
+      - "Distribution Manager"
+
+  - id: "domain-006"
+    name: "Commerce Retail"
+    description: "Point-of-sale, store inventory, retail operations, in-store sales"
+    priority: 2
+    complexity: 3
+    current_state_systems:
+      - "SAP POS (per-brand)"
+      - "Retail Management System (legacy)"
+    estimated_team_size: 4
+    resolution_targets:
+      R0: "2026-05-01"
+      R1: "2026-07-15"
+      R2: "2026-11-01"
+      R3: "2027-03-20"
+    dependencies:
+      - "domain-005"
+    stakeholder_leads:
+      - "Retail Operations VP"
+      - "Store Manager Network"
+
+  - id: "domain-007"
+    name: "Commerce Wholesale"
+    description: "Wholesale channel, distributor management, sales orders, B2B relationships"
+    priority: 2
+    complexity: 2
+    current_state_systems:
+      - "SAP SD"
+      - "Distributor Portal"
+    estimated_team_size: 3
+    resolution_targets:
+      R0: "2026-05-01"
+      R1: "2026-07-15"
+      R2: "2026-10-30"
+      R3: "2027-03-15"
+    dependencies:
+      - "domain-005"
+    stakeholder_leads:
+      - "Wholesale VP"
+      - "Key Account Manager"
+
+  - id: "domain-008"
+    name: "E-Commerce"
+    description: "Online sales, web store, digital marketing, customer engagement, omnichannel"
+    priority: 1
+    complexity: 4
+    current_state_systems:
+      - "Storeland (e-commerce platform)"
+      - "Legacy custom frontends (per-brand)"
+    estimated_team_size: 8
+    resolution_targets:
+      R0: "2026-04-15"
+      R1: "2026-06-30"
+      R2: "2026-10-15"
+      R3: "2027-03-20"
+    dependencies:
+      - "domain-002"
+      - "domain-005"
+    stakeholder_leads:
+      - "E-Commerce Director"
+      - "Digital Marketing Manager"
+
+  - id: "domain-009"
+    name: "Finance"
+    description: "General ledger, accounts payable, accounts receivable, financial reporting, consolidation"
+    priority: 2
+    complexity: 3
+    current_state_systems:
+      - "SAP FI"
+    estimated_team_size: 4
+    resolution_targets:
+      R0: "2026-04-15"
+      R1: "2026-06-15"
+      R2: "2026-09-30"
+      R3: "2027-02-28"
+    dependencies: []
+    stakeholder_leads:
+      - "Controller"
+      - "Finance Director"
+
+  - id: "domain-010"
+    name: "Qualité & Compliance"
+    description: "Quality control, compliance management, audit trail, regulatory reporting"
+    priority: 2
+    complexity: 2
+    current_state_systems:
+      - "SAP QM"
+      - "Compliance Tracker (Excel)"
+    estimated_team_size: 2
+    resolution_targets:
+      R0: "2026-05-15"
+      R1: "2026-07-30"
+      R2: "2026-11-15"
+      R3: "2027-03-20"
+    dependencies: []
+    stakeholder_leads:
+      - "Quality Director"
+
+  - id: "domain-011"
+    name: "Douanes & Régulation"
+    description: "Customs clearance, trade compliance, duties management, regulatory documentation"
+    priority: 1
+    complexity: 3
+    current_state_systems:
+      - "SAP SD"
+      - "Customs Broker Portal"
+    estimated_team_size: 3
+    resolution_targets:
+      R0: "2026-05-01"
+      R1: "2026-07-15"
+      R2: "2026-10-30"
+      R3: "2027-03-10"
+    dependencies:
+      - "domain-004"
+    stakeholder_leads:
+      - "Customs Compliance Manager"
+
+  - id: "domain-012"
+    name: "Service Client"
+    description: "Customer service, returns management, complaint handling, after-sales support"
+    priority: 2
+    complexity: 3
+    current_state_systems:
+      - "Zendesk"
+      - "Custom CRM (legacy)"
+    estimated_team_size: 4
+    resolution_targets:
+      R0: "2026-05-15"
+      R1: "2026-07-30"
+      R2: "2026-10-30"
+      R3: "2027-03-20"
+    dependencies:
+      - "domain-008"
+    stakeholder_leads:
+      - "Customer Service VP"
+
+  - id: "domain-013"
+    name: "Sourcing Durable"
+    description: "Sustainable sourcing, ESG compliance, ethical supplier management, impact tracking"
+    priority: 3
+    complexity: 2
+    current_state_systems:
+      - "Supplier compliance portal (custom)"
+    estimated_team_size: 2
+    resolution_targets:
+      R0: "2026-06-01"
+      R1: "2026-08-15"
+      R2: "2026-11-30"
+      R3: "2027-03-25"
+    dependencies:
+      - "domain-003"
+    stakeholder_leads:
+      - "Sustainability Director"
+
+resolution_strategy:
+  approach: "Strangler Pattern"
+  description: |
+    Progressive migration away from legacy SAP instances (one per brand/region)
+    and fragmented Storeland e-commerce toward a unified, cloud-native domain
+    architecture on AWS. Each domain transitions through rings (R0 → R3) with
+    zero downtime. Legacy systems remain live and serve customers until
+    equivalence proven in new system. Gradual traffic shift per domain.
+    Strangler façade routes requests to old or new system based on traffic
+    allocation. CDC (Change Data Capture) from SAP into Event Stream backbone
+    enables asynchronous, decoupled integration. By R3, legacy systems are
+    decommissioned per domain.
+
+  ring_definitions:
+    R0:
+      name: "Discovery & Strategy"
+      duration_weeks: 4
+      description: |
+        AS-IS analysis, stakeholder alignment, proto-PRD, value stream mapping.
+        Domains start wide (13 domains in week 1), filtered to highest priority.
+      artifacts_required:
+        - "as-is-domain.md"
+        - "proto-prd.md"
+        - "value-stream-map.md"
+      quality_gates:
+        - "Stakeholder alignment on AS-IS for each domain"
+        - "Proto-PRD approved by domain sponsors"
+        - "Value streams mapped and pain points quantified"
+        - "Core Model Guardian identifies initial Standard vs Specific boundaries"
+
+    R1:
+      name: "Design & Detailed Architecture"
+      duration_weeks: 9
+      description: |
+        Detailed AS-IS, structured PRD, C4 L2 architecture, BPMN L1/L2, DDD
+        context mapping. By week 13, all critical domains have detailed specs
+        ready for architecture review. Integration patterns sketched.
+      artifacts_required:
+        - "as-is-detailed.md"
+        - "prd-structured.md"
+        - "architecture-sketch.md"
+        - "bpmn-l1-l2.md"
+        - "context-map.md"
+      quality_gates:
+        - "Context Map approved by Cross-Domain Architect"
+        - "Structured PRD with personas and journeys validated"
+        - "Architecture sketches review approved by Enterprise Architect"
+        - "Strangler pattern entry points identified"
+        - "Inter-domain contracts (APIs, events) defined"
+
+    R2:
+      name: "Build & Implementation"
+      duration_weeks: 17
+      description: |
+        Code skeleton, feature-complete implementation, full test coverage,
+        CI/CD ready. By week 30, critical path domains (Purchasing, Supply Chain,
+        E-Commerce) are buildable. Infrastructure and data pipelines running.
+      artifacts_required:
+        - "functional-spec.md"
+        - "architecture-detailed.md"
+        - "bpmn-l3-executable.md"
+        - "skeleton-code"
+        - "feature-complete-code"
+      quality_gates:
+        - "Code review gates >70% coverage passed"
+        - "Integration tests with dependency domains passing"
+        - "CDC pipeline running (SAP → Event Stream)"
+        - "API contracts validated with contract tests"
+        - "Performance baselines established and met"
+
+    R3:
+      name: "Production Delivery & Go-Live"
+      duration_weeks: 22
+      description: |
+        Production deployment, hypercare, data migration validation, stakeholder
+        training completed. Domains go live in waves: Week 40 (Finance, Purchasing),
+        Week 45 (Supply Chain), Week 50 (E-Commerce, Retail). By week 52, 10+ domains live.
+      artifacts_required:
+        - "production-code"
+        - "living-prd.md"
+        - "operations-manual"
+        - "hypercare-log"
+      quality_gates:
+        - "Production deployment successful, monitoring live"
+        - "Hypercare team in place for 2 weeks post-launch"
+        - "Stakeholder training > 90% completion"
+        - "Data migration validated (row counts, business rule spot checks)"
+        - "Zero-downtime cutover verified for each domain"
+
+quality_gates_global:
+  - "Code coverage > 70% for domain business logic (enforced in CI/CD)"
+  - "All acceptance criteria have automated tests in Gherkin format"
+  - "API contracts validated via Pact contract tests before integration"
+  - "Performance: P95 API latency < 200ms, P99 < 500ms"
+  - "Security: OWASP ZAP scan with zero critical/high vulnerabilities"
+  - "GDPR: Data processing addendum signed, DPA compliance audited"
+  - "Strangler cutover test passed: old and new systems in parallel, zero discrepancy"
+  - "Stakeholder sign-off per domain (business sponsor, tech lead)"
+
+agent_assignments:
+  program_kernel:
+    program_director: "Program Manager (Beaumanoir)"
+    resolution_tracker: "PMO Lead"
+    cross_domain_architect: "Enterprise Architect (Beaumanoir / External)"
+    core_model_guardian: "Chief Product Officer (Beaumanoir) + CTO"
+
+  domain_squad:
+    domain_analyst: "Business Analyst (1 per 2 domains; 7 total)"
+    domain_product_owner: "Product Owner (1 per domain; 13 total)"
+    domain_process_architect: "Process Architect (shared, 2 FTE across all domains)"
+    domain_solution_architect: "Solution Architect (shared, 3 FTE across 3-4 domains each)"
+    domain_builder: "Development Lead (1-2 per domain; ~15-20 total developers)"
+    domain_change_agent: "Change Manager (shared, 1 FTE per 3-4 domains; 3-4 total)"
+
+  platform_guild:
+    platform_architect: "Cloud Infrastructure Lead (AWS expert)"
+    data_architect: "Data Lead (CDC, Event Streams, Data Warehouse)"
+    integration_architect: "Integration Lead (API Gateway, Strangler Pattern expert)"
+    security_compliance: "CISO / Security Officer"
+    quality_orchestrator: "QA Lead"
+
+  reference:
+    bpmn_keeper: "Process Office (consolidates all 13 domain BPMNs)"
+    knowledge_curator: "Documentation Manager (RAG knowledge base)"
+    decision_historian: "Architecture Review Board Secretary (ADR historian)"
+
+steering:
+  cadence: "bi-weekly"
+  steering_committee_members:
+    - "Program Director"
+    - "CEO / COO (sponsor)"
+    - "CTO / VP Engineering"
+    - "CFO or Finance VP (for costs/ROI)"
+    - "Domain Sponsors (rotating, 3-4 per call)"
+  escalation_criteria:
+    - "Domain more than 2 weeks behind planned ring target"
+    - "Blockers involving 3+ domains"
+    - "Scope change impacting timeline by >1 week"
+    - "Quality gate failure (security, performance, coverage)"
+  decision_frequency: "bi-weekly or as-needed"
+
+communication:
+  channels:
+    daily_standup:
+      cadence: "daily 9:00 AM CET"
+      attendees: "Program Director, domain leads, platform guild leads"
+      format: "15 min async Slack update + optional 15 min sync"
+
+    domain_sync:
+      cadence: "2-3x per week"
+      attendees: "Domain squad (analyst, PO, architect, builder, change agent)"
+      format: "60 min working session"
+
+    cross_domain_sync:
+      cadence: "weekly"
+      attendees: "Cross-Domain Architect, Platform Guild, domain leads"
+      format: "90 min architecture & integration sync"
+
+    steering_committee:
+      cadence: "bi-weekly"
+      attendees: "Program Director, domain sponsors, platform guild"
+      format: "120 min decision & escalation"
+
+  artifact_repository: "Confluence + GitHub Wiki"
+  decision_log: "ADR format in git repo, indexed in knowledge base"
+  metrics_dashboard: "Real-time heatmap in Tableau / Looker, visible to steering"
+
+risks_and_mitigations:
+  - risk: "Strangler Pattern cutover failures (old/new system data divergence)"
+    mitigation: "Dual-write test harness, CDC validation, runbook drills weekly"
+  - risk: "Brand-specific requirements derail Standard model"
+    mitigation: "Core Model Guardian arbitrates all requests; brand variance tracked"
+  - risk: "Legacy SAP data quality blocks migration"
+    mitigation: "Data cleansing sprint in R0; Shadow IT inventory prioritized"
+  - risk: "Integration between domains fails (API/event mismatches)"
+    mitigation: "Contract tests enforced, integration tests per domain pair"
+  - risk: "Hypercare overwhelms support team (16 brands, multiple languages)"
+    mitigation: "Hypercare team trained in parallel; champions per brand; 24/7 rotation"
+
+success_criteria:
+  - "All 13 domains progress to R1 by week 13; critical 7 reach R2 by week 30"
+  - "Strangler cutover zero-downtime for each domain (verified)"
+  - "Zero unplanned production outages post-go-live (target: 99.99% SLA for critical domains)"
+  - "User adoption > 85% within 60 days of domain go-live"
+  - "Financial impact realized: 30% reduction in supply chain costs by month 6 post-launch"
+  - "Legacy SAP licenses decommissioned per domain (capex savings)"
+  - "All quality gates passed; zero critical vulnerabilities in production"
+  - "Lessons learned documented and applied to next cohort (domains 6-13)"

@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if tooling added later)
+node_modules/
+package-lock.json
+
+# Python (if tooling added later)
+__pycache__/
+*.pyc
+.env
+.venv/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Client-specific instantiations (keep examples/, ignore real client data)
+instances/
+!examples/
