@@ -109,17 +109,17 @@ The same framework supports radically different client cultures:
 
 ```
 apertura-method/
-├── .claude-plugin/
-│   └── plugin.json              # Claude Code plugin entry point
-├── commands/                    # User-facing workflows (slash commands)
-│   ├── 1-init.md                # /apertura:1-init — Initialize program
-│   ├── 2-wf-r0.md              # /apertura:2-wf-r0 — Ring 0 Discovery
-│   ├── 3-gate-r0-r1.md         # /apertura:3-gate-r0-r1 — Quality gate R0→R1
-│   ├── 4-wf-r1.md              # /apertura:4-wf-r1 — Ring 1 Design
-│   ├── 5-gate-r1-r2.md         # /apertura:5-gate-r1-r2 — Quality gate R1→R2
-│   ├── 6-wf-r2.md              # /apertura:6-wf-r2 — Ring 2 Build
-│   ├── 7-gate-r2-r3.md         # /apertura:7-gate-r2-r3 — Quality gate R2→R3
-│   └── x-status.md             # /apertura:x-status — Resolution heatmap
+├── CLAUDE.md                    # Claude Code configuration & skill index
+├── .claude/
+│   └── commands/                # Slash commands for Claude Code CLI
+│       ├── 1-init.md            # /apertura:1-init — Initialize program
+│       ├── 2-wf-r0.md          # /apertura:2-wf-r0 — Ring 0 Discovery
+│       ├── 3-gate-r0-r1.md     # /apertura:3-gate-r0-r1 — Quality gate R0→R1
+│       ├── 4-wf-r1.md          # /apertura:4-wf-r1 — Ring 1 Design
+│       ├── 5-gate-r1-r2.md     # /apertura:5-gate-r1-r2 — Quality gate R1→R2
+│       ├── 6-wf-r2.md          # /apertura:6-wf-r2 — Ring 2 Build
+│       ├── 7-gate-r2-r3.md     # /apertura:7-gate-r2-r3 — Quality gate R2→R3
+│       └── x-status.md         # /apertura:x-status — Resolution heatmap
 ├── skills/                      # Internal agent skills (18 agents + conventions)
 │   ├── conventions-apertura/    # Shared conventions (paths, state, naming)
 │   ├── program-director/        # Program orchestration & Width×Depth steering
